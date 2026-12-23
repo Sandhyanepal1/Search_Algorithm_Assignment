@@ -1,0 +1,150 @@
+#Missionaries and Cannibals Problem
+from collections import deque
+
+# Step 1: Define initial and goal states
+# State = (Missionaries_Left, Cannibals_Left, Boat_Position)
+# Boat position: 0 = Left, 1 = Right
+
+start = (3, 3, 0)
+goal = (0, 0, 1)
+
+# Step 2: Check whether a state is valid
+def is_valid(m, c):
+
+    mr = 3 - m
+    cr = 3 - c
+
+    if m < 0 or m > 3 or c < 0 or c > 3:
+        return False
+
+    if mr < 0 or mr > 3 or cr < 0 or cr > 3:
+        return False
+
+    if m > 0 and c > m:
+        return False
+
+    if mr > 0 and cr > mr:
+        return False
+
+    return True
+
+
+# Step 3: Define possible boat movements
+def get_next_states(state):
+
+    m, c, boat = state
+
+    moves = [
+        (1, 0),  # 1 Missionary
+        (2, 0),  # 2 Missionaries
+        (0, 1),  # 1 Cannibal
+        (0, 2),  # 2 Cannibals
+        (1, 1)   # 1 Missionary and 1 Cannibal
+    ]
+
+    next_states = []
+
+    for dm, dc in moves:
+
+        if boat == 0:
+            new_m = m - dm
+            new_c = c - dc
+            new_boat = 1
+
+        else:
+            new_m = m + dm
+            new_c = c + dc
+            new_boat = 0
+
+        if is_valid(new_m, new_c):
+            next_states.append((new_m, new_c, new_boat))
+
+    return next_states
+
+
+# Step 4: Solve using BFS
+def solve():
+
+    queue = deque([(start, [start])])
+
+    visited = {start}
+
+    while queue:
+
+        state, path = queue.popleft()
+
+        if state == goal:
+            return path
+
+        for next_state in get_next_states(state):
+
+            if next_state not in visited:
+
+                visited.add(next_state)
+
+                queue.append((
+                    next_state,
+                    path + [next_state]
+                ))
+
+    return None
+
+
+# Step 5: Display the solution
+def display_solution(path):
+
+    print("=" * 65)
+    print("     MISSIONARIES AND CANNIBALS PROBLEM")
+    print("=" * 65)
+
+    print("Step | Left Bank | Right Bank | Boat")
+    print("-" * 65)
+
+    for i, (m, c, boat) in enumerate(path):
+
+        mr = 3 - m
+        cr = 3 - c
+
+        left = f"M={m}, C={c}"
+        right = f"M={mr}, C={cr}"
+
+        position = "Left" if boat == 0 else "Right"
+
+        print(f"{i:<5}| {left:<10}| {right:<11}| {position}")
+
+    print("-" * 65)
+    print("Total moves:", len(path) - 1)
+    print("Goal reached successfully!")
+    print("=" * 65)
+
+
+# Step 6: Main program
+solution = solve()
+
+if solution:
+    display_solution(solution)
+else:
+    print("No solution found.")
+
+#OUTPUT
+=================================================================
+     MISSIONARIES AND CANNIBALS PROBLEM
+=================================================================
+Step | Left Bank | Right Bank | Boat
+-----------------------------------------------------------------
+0    | M=3, C=3  | M=0, C=0   | Left
+1    | M=3, C=1  | M=0, C=2   | Right
+2    | M=3, C=2  | M=0, C=1   | Left
+3    | M=3, C=0  | M=0, C=3   | Right
+4    | M=3, C=1  | M=0, C=2   | Left
+5    | M=1, C=1  | M=2, C=2   | Right
+6    | M=2, C=2  | M=1, C=1   | Left
+7    | M=0, C=2  | M=3, C=1   | Right
+8    | M=0, C=3  | M=3, C=0   | Left
+9    | M=0, C=1  | M=3, C=2   | Right
+10   | M=0, C=2  | M=3, C=1   | Left
+11   | M=0, C=0  | M=3, C=3   | Right
+-----------------------------------------------------------------
+Total moves: 11
+Goal reached successfully!
+=================================================================
