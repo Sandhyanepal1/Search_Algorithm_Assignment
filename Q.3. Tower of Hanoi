@@ -1,0 +1,51 @@
+
+# Tower of Hanoi Problem
+
+# Step 1: Define the function
+def tower_of_hanoi(n, source, auxiliary, destination):
+
+    # Step 2: Base condition
+    if n == 1:
+        print("Move disk 1 from", source, "to", destination)
+        return
+
+    # Step 3: Move n-1 disks from source to auxiliary
+    tower_of_hanoi(n-1, source, destination, auxiliary)
+
+    # Step 4: Move the largest disk to destination
+    print("Move disk", n, "from", source, "to", destination)
+
+    # Step 5: Move n-1 disks from auxiliary to destination
+    tower_of_hanoi(n-1, auxiliary, source, destination)
+
+
+# Step 6: Main program
+n = 3
+
+print("TOWER OF HANOI PROBLEM")
+print("----------------------")
+print("Number of disks:", n)
+print("Steps to solve:")
+
+tower_of_hanoi(n, 'A', 'B', 'C')
+
+# Step 7: Calculate total moves
+total_moves = 2**n - 1
+
+print("----------------------")
+print("Total number of moves:", total_moves)
+
+#OUTPUT
+TOWER OF HANOI PROBLEM
+----------------------
+Number of disks: 3
+Steps to solve:
+Move disk 1 from A to C
+Move disk 2 from A to B
+Move disk 1 from C to B
+Move disk 3 from A to C
+Move disk 1 from B to A
+Move disk 2 from B to C
+Move disk 1 from A to C
+----------------------
+Total number of moves: 7
