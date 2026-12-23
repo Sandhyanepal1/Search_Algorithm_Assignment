@@ -1,0 +1,20 @@
+THEORY
+1. Missionaries and Cannibals Problem
+   The Missionaries and Cannibals Problem is a classical Artificial Intelligence problem based on state-space search.   
+   It involves three missionaries and three cannibals who need to cross a river using a boat that can carry a maximum of two people. 
+   The number of cannibals must never exceed the number of missionaries on either bank when missionaries are present.
+   The objective is to safely move everyone across the river without violating the given conditions.
+   
+2. Man, Lion, Goat and Cabbage Problem
+   The Man, Lion, Goat and Cabbage Problem is a classical Artificial Intelligence problem based on state-space search.
+   It involves a man who needs to transport a lion, a goat, and a cabbage across a river using a boat. 
+   The boat can carry the man and only one item at a time. 
+   The man must ensure that the lion is not left alone with the goat and the goat is not left alone with the cabbage. 
+   The objective is to safely transport all three to the opposite bank by following the given conditions.
+   
+3.Tower of Hanoi
+   The Tower of Hanoi is a classical problem in Artificial Intelligence and recursion. 
+   It consists of three rods and a number of disks of different sizes stacked on one rod in decreasing order of size. 
+   The objective is to move all the disks from the source rod to the destination rod using the auxiliary rod. 
+   Only one disk can be moved at a time, and a larger disk cannot be placed on a smaller disk. 
+   The problem is commonly solved using a recursive algorithm.
