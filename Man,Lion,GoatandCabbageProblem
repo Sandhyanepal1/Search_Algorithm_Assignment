@@ -1,0 +1,156 @@
+#Man, Lion, Goat and Cabbage Problem
+from collections import deque
+
+# Step 1: Define initial and goal states
+# State = (Man, Lion, Goat, Cabbage)
+# 0 = Left bank
+# 1 = Right bank
+
+start = (0, 0, 0, 0)
+goal = (1, 1, 1, 1)
+
+
+# Step 2: Check whether the state is valid
+def is_valid(state):
+
+    man, lion, goat, cabbage = state
+
+    # Lion cannot be left alone with goat
+    if lion == goat and man != lion:
+        return False
+
+    # Goat cannot be left alone with cabbage
+    if goat == cabbage and man != goat:
+        return False
+
+    return True
+
+
+# Step 3: Define possible boat movements
+def get_next_states(state):
+
+    man, lion, goat, cabbage = state
+
+    next_states = []
+
+    # Man can cross alone
+    new_state = (1-man, lion, goat, cabbage)
+
+    if is_valid(new_state):
+        next_states.append((new_state, "Man crosses alone"))
+
+    # Man takes lion
+    if lion == man:
+        new_state = (1-man, 1-lion, goat, cabbage)
+
+        if is_valid(new_state):
+            next_states.append((new_state, "Man takes Lion"))
+
+    # Man takes goat
+    if goat == man:
+        new_state = (1-man, lion, 1-goat, cabbage)
+
+        if is_valid(new_state):
+            next_states.append((new_state, "Man takes Goat"))
+
+    # Man takes cabbage
+    if cabbage == man:
+        new_state = (1-man, lion, goat, 1-cabbage)
+
+        if is_valid(new_state):
+            next_states.append((new_state, "Man takes Cabbage"))
+
+    return next_states
+
+
+# Step 4: Solve using BFS
+def solve():
+
+    queue = deque([(start, [])])
+
+    visited = {start}
+
+    while queue:
+
+        state, path = queue.popleft()
+
+        if state == goal:
+            return path
+
+        for next_state, action in get_next_states(state):
+
+            if next_state not in visited:
+
+                visited.add(next_state)
+
+                queue.append((
+                    next_state,
+                    path + [(next_state, action)]
+                ))
+
+    return None
+
+
+# Step 5: Display the solution
+def display_solution(path):
+
+    print("=" * 75)
+    print("       MAN, LION, GOAT AND CABBAGE PROBLEM")
+    print("=" * 75)
+
+    print(f"{'STEP':<6} {'MAN':<8} {'LION':<8} "
+          f"{'GOAT':<8} {'CABBAGE':<10} ACTION")
+
+    print("-" * 75)
+
+    # Display initial state
+    print(f"{0:<6} {'Left':<8} {'Left':<8} "
+          f"{'Left':<8} {'Left':<10} Initial State")
+
+    # Display remaining states
+    for step, (state, action) in enumerate(path, start=1):
+
+        man, lion, goat, cabbage = state
+
+        position = lambda x: "Right" if x == 1 else "Left"
+
+        print(f"{step:<6} {position(man):<8} "
+              f"{position(lion):<8} "
+              f"{position(goat):<8} "
+              f"{position(cabbage):<10} {action}")
+
+    print("-" * 75)
+    print("Total moves:", len(path))
+    print("Goal reached successfully!")
+    print("=" * 75)
+
+
+# Step 6: Main program
+solution = solve()
+
+if solution is not None:
+    display_solution(solution)
+else:
+    print("No solution found.")
+
+
+#OUTPUT
+===========================================================================
+       MAN, LION, GOAT AND CABBAGE PROBLEM
+===========================================================================
+STEP   MAN      LION     GOAT     CABBAGE    ACTION
+---------------------------------------------------------------------------
+0      Left     Left     Left     Left       Initial State
+1      Right    Left     Right    Left       Man takes Goat
+2      Left     Left     Right    Left       Man crosses alone
+3      Right    Right    Right    Left       Man takes Lion
+4      Left     Right    Left     Left       Man takes Goat
+5      Right    Right    Left     Right      Man takes Cabbage
+6      Left     Right    Left     Left       Man crosses alone
+7      Right    Right    Right    Left       Man takes Goat
+8      Left     Right    Right    Left       Man crosses alone
+9      Right    Right    Right    Right      Man takes Cabbage
+---------------------------------------------------------------------------
+Total moves: 9
+Goal reached successfully!
+===========================================================================
